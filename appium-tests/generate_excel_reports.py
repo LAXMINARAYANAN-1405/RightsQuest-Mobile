@@ -471,7 +471,8 @@ def generate_excel_file():
     ws_sum.column_dimensions["E"].width = 38
     ws_sum.column_dimensions["F"].width = 25
 
-    output_filename = "appium_test_cases_report.xlsx"
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    output_filename = os.path.join(script_dir, "appium_test_cases_report.xlsx")
     wb.save(output_filename)
     print(f"Successfully generated Excel report: '{output_filename}' with {len(test_cases)} test cases!")
 
